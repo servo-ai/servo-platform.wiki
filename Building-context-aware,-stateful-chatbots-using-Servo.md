@@ -1,7 +1,3 @@
-<span id="_frxtxg63cbwg"></span> Building context-aware, stateful
-chatbots using Servo
-
-  
 
 Us developers are super proficient at developing applications: mobile,
 desktop or web applications. These apps usually follow the same flow:
@@ -61,7 +57,7 @@ very own **New Project**:
 
   
 
-<img src="Building%20context-aware,%20stateful%20context-aware%20chat%20bots%20using%20Servo_html_ec393ebbb768e6a7.png" width="780" height="382" />
+<img src="https://ibb.co/341PVSX" width="780" height="382" />
 
   
 
@@ -93,13 +89,14 @@ But: what if we enter something completely different?
   
 
 How does it work?
+==================
 
   
 
 Let’s start by looking on the central node “Age?”. Select it and click
 on the **Properties** tab. You’ll see that the Type of the node is
 **AskAndMap**, it has a unique GUID and a title. Click on the properties
-<img src="Building%20context-aware,%20stateful%20context-aware%20chat%20bots%20using%20Servo_html_3c24b3d82327c3ac.png" width="29" height="28" />
+<img src="https://ibb.co/SRJCwKK" width="29" height="28" />
 icon and inside the JSON shown you’ll see a few interesting items:
 
 First, the prompt member:
@@ -184,6 +181,7 @@ see, some of the contexts are selected with one of several
   
 
 Behavior Trees
+==============
 
 Servo didn’t invent too much proprietary programming methodologies, but
 rather chose to rely on industry standards as much as possible. One of
@@ -210,7 +208,7 @@ a look on the left hand side of the tree, which is reached through the
 leftmost child upon entry of a number:  
   
 
-<img src="Building%20context-aware,%20stateful%20context-aware%20chat%20bots%20using%20Servo_html_7d4374bbf1b74570.png" width="531" height="320" />
+<img src="https://ibb.co/SRJCwKK" width="531" height="320" />
 
   
 
@@ -273,7 +271,7 @@ Easy enough, isn’t it?
   
 
 Hierarchical Memory
-
+===================
   
 Now let’s look into the details of **Condition**s and **Action**s, and
 talk about memories. Select the *age&gt;=18* condition and open its
@@ -369,7 +367,7 @@ areas, that’s the place.
   
 
 Delivering the Message
-
+======================
   
 
 The last piece still missing in the flow is the message that goes back
