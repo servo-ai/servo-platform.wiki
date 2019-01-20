@@ -57,7 +57,7 @@ very own **New Project**:
 
   
 
-<img src="https://ibb.co/341PVSX" width="780" height="382" />
+<img src="https://i.ibb.co/Fm6dc8v/Building-context-aware-stateful-context-aware-chat-bots-using-Servo-html-ec393ebbb768e6a7.png" width="780" height="382" />
 
   
 
@@ -208,7 +208,7 @@ a look on the left hand side of the tree, which is reached through the
 leftmost child upon entry of a number:  
   
 
-<img src="https://ibb.co/SRJCwKK" width="531" height="320" />
+<img src="https://i.ibb.co/3Msf1vg/Building-context-aware-stateful-context-aware-chat-bots-using-Servo-html-7d4374bbf1b74570.png" width="531" height="320" />
 
   
 
@@ -406,7 +406,7 @@ If it doesn’t, then you can use templating instead.
   
 
 Debugging
-
+=========
   
 
 As you probably saw, Servo comes equipped with a built-in debugger.
@@ -429,7 +429,7 @@ Two important remarks:
   
 
 Into the Deep
-
+==============
   
 
 Servo is a large framework that brings many more features that can
