@@ -1,324 +1,607 @@
-<span id="_frxtxg63cbwg"></span> Building context-aware, stateful chatbots using Servo
 
-<br />
+	<style type="text/css">
+		@page { size: 8.5in 11in; margin: 1in }
+		p { margin-bottom: 0.1in; line-height: 115%; background: transparent }
+		h1 { margin-top: 0.28in; margin-bottom: 0.08in; direction: ltr; font-size: 20pt; line-height: 100%; text-align: left; page-break-inside: avoid; orphans: 2; widows: 2; background: transparent; page-break-after: avoid }
+		a:link { color: #000080; so-language: zxx; text-decoration: underline }
+	</style>
 
+<div lang="en" link="#000080" vlink="#800000" dir="ltr"><p align="left" style="margin-bottom: 0.04in; line-height: 100%; page-break-inside: avoid; orphans: 2; widows: 2; page-break-after: avoid"><a name="_frxtxg63cbwg"></a>
+<font size="6" style="font-size: 26pt">Building context-aware,
+stateful chatbots using Servo</font></p>
+<p style="margin-bottom: 0in"><br/>
 
-Us developers are super proficient at developing applications: mobile, desktop or web applications. These apps usually follow the same flow: user fills a form (or clicks a button), the application calculates a new data to show, and an updated screen is shown. With the years, architectures and design patterns have evolved to support this type of application development.. To name a few, one can mention dependency injection, micro-services, aspect-based-programming, MVC (Model View Controller), and others.
+</p>
+<p style="margin-bottom: 0in">Us developers are super proficient at
+developing applications: mobile, desktop or web applications. These
+apps usually follow the same flow: user fills a form (or clicks a
+button), the application calculates a new data to show, and an
+updated screen is shown. With the years, architectures and design
+patterns have evolved to support this type of application
+development.. To name a few, one can mention dependency injection,
+micro-services, aspect-based-programming, MVC (Model View
+Controller), and others.</p>
+<p style="margin-bottom: 0in"><br/>
 
-<br />
+</p>
+<p style="margin-bottom: 0in">However, these does not work well for
+chat bots or voice assistants, which don&rsquo;t have one form to
+fill or specific buttons to click. The user can say anything,
+sometimes unrelated to the current question. A sales bot might ask
+the user for the size of the shoes she was looking for, and the user
+would respond by asking the bot if they have boots instead. A car
+voice assistant might be in a midst of a conversation about finding a
+restaurant nearby, while the user tells it to call his friend that
+lives in the area. The friend is not picking up, and the bot is
+expected to return to the same point it left off.</p>
+<p style="margin-bottom: 0in"><br/>
 
+</p>
+<p style="margin-bottom: 0in">Of course, one could confine the
+conversation, but that would obviously hurt the user experience. Or,
+one could try to provide ad-hoc logical solutions - but that might
+result in complex, large and hard-to-maintain code base making it
+hard to maintain.</p>
+<p style="margin-bottom: 0in"><br/>
 
-However, these does not work well for chat bots or voice assistants, which don’t have one form to fill or specific buttons to click. The user can say anything, sometimes unrelated to the current question. A sales bot might ask the user for the size of the shoes she was looking for, and the user would respond by asking the bot if they have boots instead. A car voice assistant might be in a midst of a conversation about finding a restaurant nearby, while the user tells it to call his friend that lives in the area. The friend is not picking up, and the bot is expected to return to the same point it left off.
+</p>
+<p style="margin-bottom: 0in">At its heart, this is a state
+management problem. Servo is one of the few frameworks that can solve
+that. It&rsquo;s doing so by utilizing Behavior Trees, which is a
+programming paradigm developed in a software industry that has been
+developing bots for years now - the gaming industry.</p>
+<p style="margin-bottom: 0in"><br/>
 
-<br />
+</p>
+<p style="margin-bottom: 0in">In this tutorial we will explain how to
+start a simple bot with Servo. I assume here that you are a developer
+familiar with Github, NodeJS, and importantly, you know how to use
+NLU and NLP engines (with intent, entities etc). If you don&rsquo;t,
+there are excellent resources all over the Internet - just search for
+&lsquo;Wit tutorial&rsquo; or &lsquo;LUIS tutorial&rsquo;</p>
+<p style="margin-bottom: 0in"><br/>
 
+</p>
+<h1><a name="_dhckt9m1dmxq"></a>Getting Started</h1>
+<p style="margin-bottom: 0in">Servo is an open source framework and
+as such, you can fork it at <a href="https://github.com/servo-ai/servo-platform.git"><font color="#1155cc"><u>Github</u></font></a>
+and follow the readme to install and <i><b>npm start</b></i>. It
+should run the behavior tree editor and the Servo server on your
+local machine, each on its own terminal. Then, open localhost:8000 in
+your browser and you&rsquo;ll get a sign-in screen. Passed that,
+Select <b>Projects</b>, And open your very own <b>New Project</b>:</p>
+<p style="margin-bottom: 0in"><br/>
 
-Of course, one could confine the conversation, but that would obviously hurt the user experience. Or, one could try to provide ad-hoc logical solutions - but that might result in complex, large and hard-to-maintain code base making it hard to maintain.
+</p>
+<p style="margin-bottom: 0in"><img src="Building%20context-aware,%20stateful%20context-aware%20chat%20bots%20using%20Servo_html_ec393ebbb768e6a7.png" name="image3.png" align="bottom" width="780" height="382" border="0"/>
+</p>
+<p style="margin-bottom: 0in"><br/>
 
-<br />
+</p>
+<p style="margin-bottom: 0in">This tree represents a bot that deals
+with a nice set of issues and can serve as a simple tutorial for the
+framework. Click on <b>Debugger</b> and then on the Run <font color="#38761d">&#9654;&#65039;</font>
+button, and you will be asked for your age. Let&rsquo;s enter a few
+numbers and see what happens:</p>
+<ol>
+	<li><p style="margin-bottom: 0in">If an old age is put in (say, 55),
+	the bot will respond by quoting your age, and sending you to vote</p>
+	<li><p style="margin-bottom: 0in">If a number smaller than 18 is
+	entered, the response would be that you are too young</p>
+	<li><p style="margin-bottom: 0in">At 32, the bot will give you a
+	geeky remark about your age</p>
+</ol>
+<p style="margin-bottom: 0in"><br/>
 
-
-At its heart, this is a state management problem. Servo is one of the few frameworks that can solve that. It’s doing so by utilizing Behavior Trees, which is a programming paradigm developed in a software industry that has been developing bots for years now - the gaming industry.
-
-<br />
-
-
-In this tutorial we will explain how to start a simple bot with Servo. I assume here that you are a developer familiar with Github, NodeJS, and importantly, you know how to use NLU and NLP engines (with intent, entities etc). If you don’t, there are excellent resources all over the Internet - just search for ‘Wit tutorial’ or ‘LUIS tutorial’
-
-<br />
-
-
-= <span id="_dhckt9m1dmxq"></span>Getting Started =
-
-Servo is an open source framework and as such, you can fork it at [https://github.com/servo-ai/servo-platform.git <span class="underline">Github</span>] and follow the readme to install and '''''npm start'''''. It should run the behavior tree editor and the Servo server on your local machine, each on its own terminal. Then, open localhost:8000 in your browser and you’ll get a sign-in screen. Passed that, Select '''Projects''', And open your very own '''New Project''':
-
-<br />
-
-
-[[File:Building%20context-aware,%20stateful%20context-aware%20chat%20bots%20using%20Servo_html_ec393ebbb768e6a7.png|780x382px]]
-
-<br />
-
-
-This tree represents a bot that deals with a nice set of issues and can serve as a simple tutorial for the framework. Click on '''Debugger''' and then on the Run ▶️ button, and you will be asked for your age. Let’s enter a few numbers and see what happens:
-
-# If an old age is put in (say, 55), the bot will respond by quoting your age, and sending you to vote
-# If a number smaller than 18 is entered, the response would be that you are too young
-# At 32, the bot will give you a geeky remark about your age
-
-<br />
-
-
-But: what if we enter something completely different?
-
+</p>
+<p style="margin-bottom: 0in">But: what if we enter something
+completely different?</p>
 <ol start="4">
-<li><p>If you go with something like “who are you?”, you’ll get an answer. Then, you’ll be directed back to the age question</p></li>
-<li><p>For responses that are not understood, the bot will give you a help message before asking the question again</p></li></ol>
-
-<br />
-
-
-<br />
-
-
-How does it work?
-
-<br />
-
-
-Let’s start by looking on the central node “Age?”. Select it and click on the '''Properties''' tab. You’ll see that the Type of the node is '''AskAndMap''', it has a unique GUID and a title. Click on the properties [[File:Building%20context-aware,%20stateful%20context-aware%20chat%20bots%20using%20Servo_html_3c24b3d82327c3ac.png|29x28px]] icon and inside the JSON shown you’ll see a few interesting items:
-
-First, the prompt member:
-
-{|
-| <span style="background: #333333">&quot;prompt&quot;</span><span style="background: #333333">: [<br />
-</span><span style="background: #333333">&quot;What's your age?&quot;</span><span style="background: #333333">,<br />
-</span><span style="background: #333333">&quot;How old are you?&quot;</span><span style="background: #333333"><br />
-]</span>
-|}
-
-Holds the questions the bot asks the user. If '''cyclePrompts''' member is '''''true''''' '''' it will cycle through them, otherwise it will reach the end and keep with the last one.
-
-<br />
-
-
-Second, the '''contexts''' array is used for selecting the right child. Once a user responds to the prompt, the response is sent to an NLU engine (Servo comes with a default model, configured in the root properties). The NLU engine extracts intents and entities from the sentence. These are then matched against the contexts, and the best match is selected.
-
-So, if the user responded with a number (eg 22, fifteen etc.), the first context is going to be selected, because it is a number entity which is expected here:
-
-{|
-| '''<span style="background: #333333">&quot;contexts&quot;</span><span style="background: #333333">: [<br />
-{<br />
-</span><span style="background: #333333">&quot;entities&quot;</span><span style="background: #333333">: [<br />
-{<br />
-</span><span style="background: #333333">&quot;contextFieldName&quot;</span><span style="background: #333333">: </span><span style="background: #333333">&quot;age&quot;</span><span style="background: #333333">,<br />
-</span><span style="background: #333333">&quot;entityName&quot;</span><span style="background: #333333">: </span><span style="background: #333333">&quot;number&quot;</span><span style="background: #333333">,<br />
-</span><span style="background: #333333">&quot;entityIndex&quot;</span><span style="background: #333333">: </span><span style="background: #333333">0</span><span style="background: #333333"><br />
-}<br />
-]<br />
-},</span>'''
-|}
-
-<br />
-
-
-Then, the flow continues downwards for the rest of the conversation. We’ll delve into that in a minute.
-
-<br />
-
-
-If the user responded with something which the NLU didn't understand, the third context is selected:
-
-<br />
-
-
-{|
-| <span style="background: #333333"> </span><span style="background: #333333">&quot;helper&quot;</span><span style="background: #333333">: </span><span style="background: #333333">true</span><span style="background: #333333">,<br />
-</span><span style="background: #333333">&quot;default&quot;</span><span style="background: #333333">: </span><span style="background: #333333">true</span>
-|}
-
-There are some minute differences between '''default''' and '''helper''', but on that, some other time.
-
-<br />
-
-
-If, on the other hand, the user says something that the NLU recognizes, but it's contextually different (eg “who are you?”), the bot then selects a context to continue on, based on the '''intentId'''. As one can see, some of the contexts are selected with one of several '''intentId'''’s.
-
-<br />
-
-
-Behavior Trees
-
-Servo didn’t invent too much proprietary programming methodologies, but rather chose to rely on industry standards as much as possible. One of the most successful paradigms, especially in gaming AI, has been Behavior Trees (BTs). Most gaming engines, such as Unity or Unreal, come with a BT editor, and they are very useful to construct rule-based behaviors.Servo is built on top of the super-well-crafted Behavior3 editor, written in Javascript by Renato de Pontes Pereira.
-
-A word about AI is in place here. While deep learning receives a lot of hype (and rightfully so) it seems that for many real world applications rules are still needed, at least as an orchestration framework. While AI does wonders at classifying big data streams, the outcome needs to evoke some action, and that is best dealt with by rule-based logic, that connect these classifiers to input/output channels. In that sense, Servo combines the best of both of these paradigms.
-
-<br />
-
-
-One could read more about [https://en.wikipedia.org/wiki/Behavior_tree_(artificial_intelligence,_robotics_and_control) <span class="underline">Behavior Trees</span>], but here I’m going to teach you quickly just the important stuff. Let’s a look on the left hand side of the tree, which is reached through the leftmost child upon entry of a number:<br />
-<br />
-
-
-[[File:Building%20context-aware,%20stateful%20context-aware%20chat%20bots%20using%20Servo_html_7d4374bbf1b74570.png|531x320px]]
-
-<br />
-
-
-Behavior Trees has a main loop, executing the current node a few times a second. A node execution could return one of three results: '''Success''', '''Failure''' or '''Currently Running.''' If a node has any children, it executes its children and then, based on the execution result, returns its own execution result.
-
-A node that has children is called a Composite node, and these have only two main types. Let’s follow the execution path here and understand them.
-
-The '''?''' node is called a '''Priority''' node, and acts like an OR selector. It tries to execute its children from left to right. If one of the children returns '''Success''', it stops trying and returns a success, too. That’s why it’s called “priority”, because this gives a priority to the left-most children.
-
-If no child succeeded, then the Priority doesn’t succeed either, and returns a '''Failure'''.
-
-<br />
-
-
-Here, the execution then continues downwards to the → '''''' node, called a '''Sequence.''' The Sequence is like an AND: it executes its children from left to right, expecting all of them to succeed. If one of the children fails, the whole Sequence fails, and returns '''Failure'''.
-
-<br />
-
-
-So, the execution continues on down, to the ''age'' &gt;= 18 node. This is a '''Condition,''' that compares the ''age'' to ''18'' (we’ll talk in a minute on how this comparison is made).
-
-If the Condition succeeds, the execution continues to the ''‘time to vote’'' node. This is an '''Action''', and as the name implies, it’s where all the action happens. Select it, and you’ll see that it's a '''GeneralMessage''' action, that outputs a “you can vote” sentence to the user. We then continue to the green ''‘good-bye’'' hexagon. This is a '''sub-tree'''! Double-click it and you’ll go into it.
-
-<br />
-
-
-What if the age is less than 18? You might want to take a look above before continuing reading and work it out by yourself.
-
-<br />
-
-
-If the ''age'' &lt; 18, the '''Condition''' fails, causing the → '''Sequence''' to fail, and the '''Priority''' then goes to the next child: ''too young.''
-
-<br />
-
-
-Easy enough, isn’t it?
-
-<br />
-
-
-<br />
-
-
-Hierarchical Memory
-
-<br />
-Now let’s look into the details of '''Condition'''s and '''Action'''s, and talk about memories. Select the ''age&gt;=18'' condition and open its properties:
-
-{|
-| <span style="background: #333333"> </span>'''<span style="background: #333333">&quot;left&quot;</span><span style="background: #333333">: </span><span style="background: #333333">&quot;context.age&quot;</span><span style="background: #333333">,<br />
-</span><span style="background: #333333">&quot;operator&quot;</span><span style="background: #333333">: </span><span style="background: #333333">&quot;&gt;&quot;</span><span style="background: #333333">,<br />
-</span><span style="background: #333333">&quot;right&quot;</span><span style="background: #333333">: </span><span style="background: #333333">&quot;18&quot;</span>'''
-|}
-
-What happens here? Actually you can read a short help section in the '''Description''' field of the node. It reads ''”Compare fields across global,context, volatile and message memories. left and right operands should have a dot notation with the object name. Eg: message.chat_message, context.amount etc. Operator could be any logical operator like ===, &lt;, &lt;==, !==, ==&gt; etc. “''
-
-<br />
-
-
-Indeed, this is a simple [https://docs.microsoft.com/en-us/cpp/cpp/relational-operators-equal-and-equal?view=vs-2017 <span class="underline">relational operator</span>], returning ''true'' or ''false'' for '''Success''' or '''Failure'''. So far so good. But where did the ''context.age'' expression come from?
-
-<br />
-
-
-Well, remember the '''''contexts''''' array in the “''age?”'' node? That’s where it is coming from. Turns out that once a context is selected, all the entities and intents are “mapped” into the fields the context defined. We had, for that context:
-
-{|
-| '''<span style="background: #333333">&quot;contextFieldName&quot;</span><span style="background: #333333">: </span><span style="background: #333333">&quot;age&quot;</span><span style="background: #333333">,<br />
-</span><span style="background: #333333">&quot;entityName&quot;</span><span style="background: #333333">: </span><span style="background: #333333">&quot;number&quot;</span><span style="background: #333333">,<br />
-</span><span style="background: #333333">&quot;entityIndex&quot;</span><span style="background: #333333">: </span><span style="background: #333333">0</span>'''
-|}
-
-This defines what happened: the NLU recognized a ‘number’ entity. The system then created an ''age'' field in the ''context.'' Once there, ''that field is available to all of the context descendents''. This is really important, not in and by itself, but because of a question it brings in: what if there’s another context. In other words, what if another question is to follow the age question?
-
-Luckily the way it works is known to anyone who knows anything about object-oriented programming, and especially Javascript inheritance. If another question follows a parent question, then a new, child context will be created. If nodes then refer to some ''context.fiel''d it is searched upwards, until it finds a field that matches the name or until it reaches the root of the tree.
-
-This is pretty powerful, because once the bot understood the age of your user, and even if it continued to talk about new topics, you could still refer to ''context.age'' and the framework will fetch the most recent talked-about age. By the way, why the fancy name “Hierarchical Memory”? Well, this is probably [https://en.wikipedia.org/wiki/Hierarchical_temporal_memory <span class="underline">how our brain identifies entities</span>].
-
-<br />
-
-
-Other types of memory include:
-
-* '''Global''': whole conversation global memory
-* '''Message''': the latest message arrived from the user
-* '''Volatile''': memory that is never serialized into the database. This is good for in-memory complex objects.
-* '''Local''': per-node memory
-* And also, n undocumented '''Fsm''' memory, where one can access properties of the conversation process, as defined at the root of the main behavior tree.
-
-<br />
-
-
-With these comes also an important '''Action''' type, called '''SetFieldAction.''' If you need to set a field at one of those memory areas, that’s the place.
-
-<br />
-
-
-<br />
-
-
-Delivering the Message
-
-<br />
-
-
-The last piece still missing in the flow is the message that goes back to the user. How does one goes to construct it? For that you could take a look at the ''“time to vote!”'' '''GeneralMessage''' properties:
-
-{|
-| '''<span style="background: #333333">&quot;prompt&quot;</span><span style="background: #333333">: [<br />
-</span><span style="background: #333333">&quot;Congrats! at &lt;%=context.age%&gt; you can vote&quot;</span><span style="background: #333333">,<br />
-</span><span style="background: #333333">&quot;At &lt;%=context.age%&gt; you are old and wise, you can vote!&quot;</span><span style="background: #333333"><br />
-],</span>'''
-|}
-
-I’m sure you’ve noticed the &lt;%= %&gt; notation. This is a well known technique for web development called “templating”. The &lt;%= tells the framework to evaluate the expression against an object containing all memory areas, so we could also use &lt;%=global.fieldName%&gt; and others. Interestingly, we are not limited to expressions, but could use code, too. For example, adding ''&lt;% if (context.age&gt;=100) { %&gt; you are one of our eldest voters &lt;%}%&gt; or &lt;% if (context.age&gt;=100) print ‘you are one of our eldest voters’ %&gt;'' would print that sentence for those with age&gt;=100.
-
-<br />
-
-
-Templating is available for many actions and node types. Look at the description to see if the node asks specifically for a ‘dot notation’. If it doesn’t, then you can use templating instead.
-
-<br />
-
-
-<br />
-
-
-Debugging
-
-<br />
-
-
-As you probably saw, Servo comes equipped with a built-in debugger. Assuming you are a developer, it’s pretty straight-forward. You can set a breakpoint (leaf only at the time of writing), run, step, and view the different memory areas discussed above.
-
-<br />
-
-
-Two important remarks:
-
-* The breakpoints are reached “post-tick”, which means, ''after'' the execution of the node
-* If you change things in the tree, just remember to publish! Although Servo gives you a warning, it’s easy to forget
-
-<br />
-
-
-<br />
-
-
-Into the Deep
-
-<br />
-
-
-Servo is a large framework that brings many more features that can accelerate development for bots, automation and flow-oriented systems. Among its other features:
-
-<br />
-
-
-* Alexa, Facebook, Web and other custom clients
-* Database interface
-* RESTful services
-* Context switching
-* Backtracking: change of mind
-* Automated dialog testing
-* Data-driven image rendering
-* Custom nodes and drivers
-* Sub-process and sub trees
-
-<br />
-
-
-<br />
-
-
-Some of these are covered in the documentation that comes with Servo and some, as they say, are there for the brave explorer. Enjoy!
-
-<br />
-
-
+	<li><p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+	If you go with something like &ldquo;who are you?&rdquo;, you&rsquo;ll
+	get an answer. Then, you&rsquo;ll be directed back to the age
+	question</p>
+	<li><p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+	For responses that are not understood, the bot will give you a help
+	message before asking the question again</p>
+</ol>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+<br/>
+
+</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+<br/>
+
+</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+<font size="5" style="font-size: 20pt">How does it work?</font></p>
+<p style="margin-bottom: 0in"><br/>
+
+</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+Let&rsquo;s start by looking on the central node &ldquo;Age?&rdquo;.
+Select it and click on the <b>Properties</b> tab. You&rsquo;ll see
+that the Type of the node is <b>AskAndMap</b>, it has a unique GUID
+and a title. Click on the properties 
+<img src="Building%20context-aware,%20stateful%20context-aware%20chat%20bots%20using%20Servo_html_3c24b3d82327c3ac.png" name="image1.png" align="bottom" width="29" height="28" border="0"/>
+
+icon and inside the JSON shown you&rsquo;ll see a few interesting
+items:</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+First, the prompt member:</p>
+<table width="780" cellpadding="8" cellspacing="0">
+	<col width="764"/>
+
+	<tr>
+		<td width="764" valign="top" bgcolor="#333333" style="background: #333333" style="border: none; padding: 0in"><p align="left" style="border: none; padding: 0in; page-break-inside: auto; orphans: 0; widows: 0; page-break-after: auto">
+			<font color="#a2fca2"><font face="Consolas, serif"><span style="background: #333333">&quot;prompt&quot;</span></font></font><font color="#ffffff"><font face="Consolas, serif"><span style="background: #333333">:
+			[<br/>
+    </span></font></font><font color="#a2fca2"><font face="Consolas, serif"><span style="background: #333333">&quot;What's
+			your age?&quot;</span></font></font><font color="#ffffff"><font face="Consolas, serif"><span style="background: #333333">,<br/>
+
+			   </span></font></font><font color="#a2fca2"><font face="Consolas, serif"><span style="background: #333333">&quot;How
+			old are you?&quot;</span></font></font><font color="#ffffff"><font face="Consolas, serif"><span style="background: #333333"><br/>
+
+			 ]</span></font></font></p>
+		</td>
+	</tr>
+</table>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+Holds the questions the bot asks the user. If <b>cyclePrompts </b>member
+is <i><b>true</b></i><i> </i>it will cycle through them, otherwise it
+will reach the end and keep with the last one.</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+<br/>
+
+</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+Second, the <b>contexts </b>array is used for selecting the right
+child. Once a user responds to the prompt, the response is sent to an
+NLU engine (Servo comes with a default model, configured in the root
+properties). The NLU engine extracts intents and entities from the
+sentence. These are then matched against the contexts, and the best
+match is selected.</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+So, if the user responded with a number (eg 22, fifteen etc.), the
+first context is going to be selected, because it is a number entity
+which is expected here:</p>
+<table width="780" cellpadding="8" cellspacing="0">
+	<col width="764"/>
+
+	<tr>
+		<td width="764" valign="top" bgcolor="#333333" style="background: #333333" style="border: none; padding: 0in"><p align="left" style="border: none; padding: 0in; page-break-inside: auto; orphans: 0; widows: 0; page-break-after: auto">
+			<font color="#a2fca2"><font face="Consolas, serif"><b><span style="background: #333333">&quot;contexts&quot;</span></b></font></font><font color="#ffffff"><font face="Consolas, serif"><b><span style="background: #333333">:
+			[<br/>
+    {<br/>
+      </span></b></font></font><font color="#a2fca2"><font face="Consolas, serif"><b><span style="background: #333333">&quot;entities&quot;</span></b></font></font><font color="#ffffff"><font face="Consolas, serif"><b><span style="background: #333333">:
+			[<br/>
+        {<br/>
+          </span></b></font></font><font color="#a2fca2"><font face="Consolas, serif"><b><span style="background: #333333">&quot;contextFieldName&quot;</span></b></font></font><font color="#ffffff"><font face="Consolas, serif"><b><span style="background: #333333">:
+			</span></b></font></font><font color="#a2fca2"><font face="Consolas, serif"><b><span style="background: #333333">&quot;age&quot;</span></b></font></font><font color="#ffffff"><font face="Consolas, serif"><b><span style="background: #333333">,<br/>
+
+			         </span></b></font></font><font color="#a2fca2"><font face="Consolas, serif"><b><span style="background: #333333">&quot;entityName&quot;</span></b></font></font><font color="#ffffff"><font face="Consolas, serif"><b><span style="background: #333333">:
+			</span></b></font></font><font color="#a2fca2"><font face="Consolas, serif"><b><span style="background: #333333">&quot;number&quot;</span></b></font></font><font color="#ffffff"><font face="Consolas, serif"><b><span style="background: #333333">,<br/>
+
+			         </span></b></font></font><font color="#a2fca2"><font face="Consolas, serif"><b><span style="background: #333333">&quot;entityIndex&quot;</span></b></font></font><font color="#ffffff"><font face="Consolas, serif"><b><span style="background: #333333">:
+			</span></b></font></font><font color="#d36363"><font face="Consolas, serif"><b><span style="background: #333333">0</span></b></font></font><font color="#ffffff"><font face="Consolas, serif"><b><span style="background: #333333"><br/>
+
+			       }<br/>
+      ]<br/>
+    },</span></b></font></font></p>
+		</td>
+	</tr>
+</table>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+<br/>
+
+</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+Then, the flow continues downwards for the rest of the conversation.
+We&rsquo;ll delve into that in a minute.</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+<br/>
+
+</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+If the user responded with something which the NLU didn't understand,
+the third context is selected:</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+<br/>
+
+</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+   
+</p>
+<table width="780" cellpadding="8" cellspacing="0">
+	<col width="764"/>
+
+	<tr>
+		<td width="764" valign="top" bgcolor="#333333" style="background: #333333" style="border: none; padding: 0in"><p align="left" style="border: none; padding: 0in; page-break-inside: auto; orphans: 0; widows: 0; page-break-after: auto">
+			<font color="#ffffff"><span style="background: #333333">     
+			</span></font><font color="#a2fca2"><font face="Consolas, serif"><span style="background: #333333">&quot;helper&quot;</span></font></font><font color="#ffffff"><font face="Consolas, serif"><span style="background: #333333">:
+			</span></font></font><font color="#fcc28c"><font face="Consolas, serif"><span style="background: #333333">true</span></font></font><font color="#ffffff"><font face="Consolas, serif"><span style="background: #333333">,<br/>
+
+			     </span></font></font><font color="#a2fca2"><font face="Consolas, serif"><span style="background: #333333">&quot;default&quot;</span></font></font><font color="#ffffff"><font face="Consolas, serif"><span style="background: #333333">:
+			</span></font></font><font color="#fcc28c"><font face="Consolas, serif"><span style="background: #333333">true</span></font></font></p>
+		</td>
+	</tr>
+</table>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+There are some minute differences between <b>default </b>and <b>helper</b>,
+but on that, some other time.</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+<br/>
+
+</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+If, on the other hand, the user says something that the NLU
+recognizes, but it's contextually different (eg &ldquo;who are
+you?&rdquo;), the bot then selects a context to continue on, based on
+the <b>intentId</b>. As one can see, some of the contexts are
+selected with one of several <b>intentId</b>&rsquo;s.</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+ 
+</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+<br/>
+
+</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+<font size="5" style="font-size: 20pt">Behavior</font> <font size="5" style="font-size: 20pt">Trees</font></p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+Servo didn&rsquo;t invent too much proprietary programming
+methodologies, but rather chose to rely on industry standards as much
+as possible. One of the most successful paradigms, especially in
+gaming AI, has been Behavior Trees (BTs). Most gaming engines, such
+as Unity or Unreal, come with a BT editor, and they are very useful
+to construct rule-based behaviors.Servo is built on top of the
+super-well-crafted Behavior3 editor, written in Javascript  by Renato
+de Pontes Pereira. 
+</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+A word about AI is in place here. While deep learning receives a lot
+of hype (and rightfully so) it seems that for many real world
+applications rules are still needed, at least as an orchestration
+framework. While AI does wonders at classifying big data streams, the
+outcome needs to evoke some action, and that is best dealt with by
+rule-based logic, that connect these classifiers to input/output
+channels. In that sense, Servo combines the best of both of these
+paradigms.</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+<br/>
+
+</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+One could read more about <a href="https://en.wikipedia.org/wiki/Behavior_tree_(artificial_intelligence,_robotics_and_control)"><font color="#1155cc"><u>Behavior
+Trees</u></font></a>, but here I&rsquo;m going to teach you quickly
+just the important stuff. Let&rsquo;s a look on the left hand side of
+the tree, which is reached through the leftmost child upon entry of a
+number:<br/>
+<br/>
+
+</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+<img src="Building%20context-aware,%20stateful%20context-aware%20chat%20bots%20using%20Servo_html_7d4374bbf1b74570.png" name="image2.png" align="bottom" width="531" height="320" border="0"/>
+</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+<br/>
+
+</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+Behavior Trees has a main loop, executing the current node a few
+times a second. A node execution could return one of three results:
+<b>Success</b>, <b>Failure</b> or <b>Currently Running.</b> If a node
+has any children, it executes its children and then, based on the
+execution result, returns its own execution result. 
+</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+A node that has children is called a Composite node, and these have
+only two main types. Let&rsquo;s follow the execution path here and
+understand them.</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+The <b>?</b> node is called a <b>Priority </b>node, and acts like an
+OR selector. It tries to execute its children from left to right. If
+one of the children returns <b>Success</b>, it stops trying and
+returns a success, too. That&rsquo;s why it&rsquo;s called
+&ldquo;priority&rdquo;,  because this gives a priority to the
+left-most children.</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+If no child succeeded, then the Priority doesn&rsquo;t succeed
+either, and returns a <b>Failure</b>. 
+</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+<br/>
+
+</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+Here, the execution then continues downwards to the &rarr;<b> </b>node,
+called a <b>Sequence. </b>The Sequence is like an AND: it executes
+its children from left to right, expecting all of them to succeed. If
+one of the children fails, the whole Sequence fails, and returns
+<b>Failure</b>.</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+<br/>
+
+</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+So, the execution continues on down, to the <i>age </i>&gt;= 18 node.
+This is a <b>Condition,</b> that compares the <i>age </i>to <i>18</i>
+(we&rsquo;ll talk in a minute on how this comparison is made). 
+</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+If the Condition succeeds, the execution continues to the <i>&lsquo;time
+to vote&rsquo;</i> node. This is an <b>Action</b>, and as the name
+implies, it&rsquo;s where all the action happens. Select it, and
+you&rsquo;ll see that it's a <b>GeneralMessage</b> action, that
+outputs a &ldquo;you can vote&rdquo; sentence to the user. We then
+continue to the <font color="#38761d">green </font><i>&lsquo;good-bye&rsquo;</i>
+hexagon. This is a<b> sub-tree</b>! Double-click it and you&rsquo;ll
+go into it.</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+<br/>
+
+</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+What if the age is less than 18? You might want to take a look above
+before continuing reading and work it out by yourself.</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+<br/>
+
+</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+If the <i>age </i>&lt; 18, the <b>Condition </b>fails, causing the &rarr;
+<b>Sequence</b> to fail, and the <b>Priority </b>then goes to the
+next child: <i>too young. </i>
+</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+<br/>
+
+</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+Easy enough, isn&rsquo;t it? 
+</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+<br/>
+
+</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+<br/>
+
+</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+<font size="5" style="font-size: 20pt">Hierarchical Memory</font></p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+<br/>
+Now let&rsquo;s look into the details of <b>Condition</b>s and
+<b>Action</b>s, and talk about memories. Select the <i>age&gt;=18
+</i>condition and open its properties:</p>
+<table width="780" cellpadding="8" cellspacing="0">
+	<col width="764"/>
+
+	<tr>
+		<td width="764" valign="top" bgcolor="#333333" style="background: #333333" style="border: none; padding: 0in"><p align="left" style="border: none; padding: 0in; page-break-inside: auto; orphans: 0; widows: 0; page-break-after: auto">
+			<font color="#ffffff"><span style="background: #333333">          
+			     </span></font><font color="#a2fca2"><font face="Consolas, serif"><font size="2" style="font-size: 10pt"><b><span style="background: #333333">&quot;left&quot;</span></b></font></font></font><font color="#ffffff"><font face="Consolas, serif"><font size="2" style="font-size: 10pt"><b><span style="background: #333333">:
+			</span></b></font></font></font><font color="#a2fca2"><font face="Consolas, serif"><font size="2" style="font-size: 10pt"><b><span style="background: #333333">&quot;context.age&quot;</span></b></font></font></font><font color="#ffffff"><font face="Consolas, serif"><font size="2" style="font-size: 10pt"><b><span style="background: #333333">,<br/>
+
+			               </span></b></font></font></font><font color="#a2fca2"><font face="Consolas, serif"><font size="2" style="font-size: 10pt"><b><span style="background: #333333">&quot;operator&quot;</span></b></font></font></font><font color="#ffffff"><font face="Consolas, serif"><font size="2" style="font-size: 10pt"><b><span style="background: #333333">:
+			</span></b></font></font></font><font color="#a2fca2"><font face="Consolas, serif"><font size="2" style="font-size: 10pt"><b><span style="background: #333333">&quot;&gt;&quot;</span></b></font></font></font><font color="#ffffff"><font face="Consolas, serif"><font size="2" style="font-size: 10pt"><b><span style="background: #333333">,<br/>
+
+			               </span></b></font></font></font><font color="#a2fca2"><font face="Consolas, serif"><font size="2" style="font-size: 10pt"><b><span style="background: #333333">&quot;right&quot;</span></b></font></font></font><font color="#ffffff"><font face="Consolas, serif"><font size="2" style="font-size: 10pt"><b><span style="background: #333333">:
+			</span></b></font></font></font><font color="#a2fca2"><font face="Consolas, serif"><font size="2" style="font-size: 10pt"><b><span style="background: #333333">&quot;18&quot;</span></b></font></font></font></p>
+		</td>
+	</tr>
+</table>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+What happens here? Actually you can read a short help section in the
+<b>Description </b>field of the node. It reads <i>&rdquo;Compare
+fields across global,context, volatile and message memories. left and
+right operands should have a dot notation with the object name. Eg:
+message.chat_message, context.amount etc. Operator could be any
+logical operator like ===, &lt;, &lt;==, !==, ==&gt; etc. &ldquo;</i></p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+<br/>
+
+</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+Indeed, this is a simple <a href="https://docs.microsoft.com/en-us/cpp/cpp/relational-operators-equal-and-equal?view=vs-2017"><font color="#1155cc"><u>relational
+operator</u></font></a>, returning <i>true </i>or <i>false </i>for
+<b>Success</b> or <b>Failure</b>. So far so good. But where did the
+<i>context.age</i> expression come from?</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+<br/>
+
+</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+Well, remember the <i><b>contexts</b></i> array in the &ldquo;<i>age?&rdquo;</i>
+node? That&rsquo;s where it is coming from. Turns out that once a
+context is selected, all the entities and intents are &ldquo;mapped&rdquo;
+into the fields the context defined. We had, for that context:</p>
+<table width="780" cellpadding="8" cellspacing="0">
+	<col width="764"/>
+
+	<tr>
+		<td width="764" valign="top" bgcolor="#333333" style="background: #333333" style="border: none; padding: 0in"><p align="left" style="border: none; padding: 0in; page-break-inside: auto; orphans: 0; widows: 0; page-break-after: auto">
+			<font color="#a2fca2"><font face="Consolas, serif"><font size="2" style="font-size: 10pt"><b><span style="background: #333333">&quot;contextFieldName&quot;</span></b></font></font></font><font color="#ffffff"><font face="Consolas, serif"><font size="2" style="font-size: 10pt"><b><span style="background: #333333">:
+			</span></b></font></font></font><font color="#a2fca2"><font face="Consolas, serif"><font size="2" style="font-size: 10pt"><b><span style="background: #333333">&quot;age&quot;</span></b></font></font></font><font color="#ffffff"><font face="Consolas, serif"><font size="2" style="font-size: 10pt"><b><span style="background: #333333">,<br/>
+
+			     </span></b></font></font></font><font color="#a2fca2"><font face="Consolas, serif"><font size="2" style="font-size: 10pt"><b><span style="background: #333333">&quot;entityName&quot;</span></b></font></font></font><font color="#ffffff"><font face="Consolas, serif"><font size="2" style="font-size: 10pt"><b><span style="background: #333333">:
+			</span></b></font></font></font><font color="#a2fca2"><font face="Consolas, serif"><font size="2" style="font-size: 10pt"><b><span style="background: #333333">&quot;number&quot;</span></b></font></font></font><font color="#ffffff"><font face="Consolas, serif"><font size="2" style="font-size: 10pt"><b><span style="background: #333333">,<br/>
+
+			     </span></b></font></font></font><font color="#a2fca2"><font face="Consolas, serif"><font size="2" style="font-size: 10pt"><b><span style="background: #333333">&quot;entityIndex&quot;</span></b></font></font></font><font color="#ffffff"><font face="Consolas, serif"><font size="2" style="font-size: 10pt"><b><span style="background: #333333">:
+			</span></b></font></font></font><font color="#d36363"><font face="Consolas, serif"><font size="2" style="font-size: 10pt"><b><span style="background: #333333">0</span></b></font></font></font></p>
+		</td>
+	</tr>
+</table>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+This defines what happened: the NLU recognized a &lsquo;number&rsquo;
+entity. The system then created an <i>age </i>field in the <i>context.
+</i>Once there, <i>that field is available to all of the context
+descendents</i>. This is really important, not in and by itself, but
+because of a question it brings in: what if there&rsquo;s another
+context. In other words, what if another question is to follow the
+age question? 
+</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+Luckily the way it works is known to anyone who knows anything about
+object-oriented programming, and especially Javascript inheritance.
+If another question follows a parent question, then a new, child
+context will be created. If nodes then refer to some <i>context.fiel</i>d
+it is searched upwards, until it finds a field that matches the name
+or until it reaches the root of the tree. 
+</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+This is pretty powerful, because once the bot understood the age of
+your user, and even if it continued to talk about new topics, you
+could still refer to <i>context.age </i>and the framework will fetch
+the most recent talked-about age. By the way, why the fancy name
+&ldquo;Hierarchical Memory&rdquo;? Well, this is probably <a href="https://en.wikipedia.org/wiki/Hierarchical_temporal_memory"><font color="#1155cc"><u>how
+our brain identifies entities</u></font></a>. 
+</p>
+<p style="margin-bottom: 0in"><br/>
+
+</p>
+<p style="margin-bottom: 0in">Other types of memory include:</p>
+<ul>
+	<li><p style="margin-bottom: 0in"><b>Global</b>: whole conversation
+	global memory</p>
+	<li><p style="margin-bottom: 0in"><b>Message</b>: the latest message
+	arrived from the user</p>
+	<li><p style="margin-bottom: 0in"><b>Volatile</b>: memory that is
+	never serialized into the database. This is good for in-memory
+	complex objects.</p>
+	<li><p style="margin-bottom: 0in"><b>Local</b>: per-node memory</p>
+	<li><p style="margin-bottom: 0in">And also, n undocumented <b>Fsm
+	</b>memory, where one can access properties of the conversation
+	process, as defined at the root of the main behavior tree.</p>
+</ul>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+<br/>
+
+</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+With these comes also an important <b>Action </b>type, called
+<b>SetFieldAction. </b>If you need to set a field at one of those
+memory areas, that&rsquo;s the place.</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+<br/>
+
+</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+<br/>
+
+</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+<font size="5" style="font-size: 20pt">Delivering the Message</font></p>
+<p style="margin-bottom: 0in"><br/>
+
+</p>
+<p style="margin-bottom: 0in">The last piece still missing in the
+flow is the message that goes back to the user. How does one goes to
+construct it? For that you could take a look at the <i>&ldquo;time to
+vote!&rdquo; </i><b>GeneralMessage</b> properties:</p>
+<table width="780" cellpadding="8" cellspacing="0">
+	<col width="764"/>
+
+	<tr>
+		<td width="764" valign="top" bgcolor="#333333" style="background: #333333" style="border: none; padding: 0in"><p align="left" style="border: none; padding: 0in; page-break-inside: auto; orphans: 0; widows: 0; page-break-after: auto">
+			<font color="#a2fca2"><font face="Consolas, serif"><font size="2" style="font-size: 10pt"><b><span style="background: #333333">&quot;prompt&quot;</span></b></font></font></font><font color="#ffffff"><font face="Consolas, serif"><font size="2" style="font-size: 10pt"><b><span style="background: #333333">:
+			[<br/>
+                    </span></b></font></font></font><font color="#a2fca2"><font face="Consolas, serif"><font size="2" style="font-size: 10pt"><b><span style="background: #333333">&quot;Congrats!
+			at &lt;%=context.age%&gt; you can vote&quot;</span></b></font></font></font><font color="#ffffff"><font face="Consolas, serif"><font size="2" style="font-size: 10pt"><b><span style="background: #333333">,<br/>
+
+			                   </span></b></font></font></font><font color="#a2fca2"><font face="Consolas, serif"><font size="2" style="font-size: 10pt"><b><span style="background: #333333">&quot;At
+			&lt;%=context.age%&gt; you are old and wise, you can vote!&quot;</span></b></font></font></font><font color="#ffffff"><font face="Consolas, serif"><font size="2" style="font-size: 10pt"><b><span style="background: #333333"><br/>
+
+			               ],</span></b></font></font></font></p>
+		</td>
+	</tr>
+</table>
+<p style="margin-bottom: 0in">I&rsquo;m sure you&rsquo;ve noticed the
+&lt;%= %&gt; notation. This is a well known technique for web
+development called &ldquo;templating&rdquo;. The &lt;%=  tells the
+framework to evaluate the expression against an object containing all
+memory areas, so we could also use &lt;%=global.fieldName%&gt; and
+others. Interestingly, we are not limited to expressions, but could
+use code, too. For example, adding <i>&lt;% if (context.age&gt;=100)
+{ %&gt; you are one of our eldest voters &lt;%}%&gt; or &lt;% if
+(context.age&gt;=100) print &lsquo;you are one of our eldest voters&rsquo;
+%&gt;  </i>would print that sentence for those with age&gt;=100.</p>
+<p style="margin-bottom: 0in"><br/>
+
+</p>
+<p style="margin-bottom: 0in">Templating is available for many
+actions and node types. Look at the description to see if the node
+asks specifically for a &lsquo;dot notation&rsquo;. If it doesn&rsquo;t,
+then you can use templating instead.</p>
+<p style="margin-bottom: 0in"><br/>
+
+</p>
+<p style="margin-bottom: 0in"><br/>
+
+</p>
+<p align="left" style="margin-bottom: 0in; border: none; padding: 0in; line-height: 115%; page-break-inside: auto; orphans: 2; widows: 2; page-break-after: auto">
+<font size="5" style="font-size: 20pt">Debugging</font></p>
+<p style="margin-bottom: 0in"><br/>
+
+</p>
+<p style="margin-bottom: 0in">As you probably saw, Servo comes
+equipped with a built-in debugger. Assuming you are a developer, it&rsquo;s
+pretty straight-forward. You can set a breakpoint (leaf only at the
+time of writing), run, step, and view the different memory areas
+discussed above. 
+</p>
+<p style="margin-bottom: 0in"><br/>
+
+</p>
+<p style="margin-bottom: 0in">Two important remarks:</p>
+<ul>
+	<li><p style="margin-bottom: 0in">The breakpoints are reached
+	&ldquo;post-tick&rdquo;, which means, <i>after </i>the execution of
+	the node</p>
+	<li><p style="margin-bottom: 0in">If you change things in the tree,
+	just remember to publish! Although Servo gives you a warning, it&rsquo;s
+	easy to forget</p>
+</ul>
+<p style="margin-bottom: 0in"><br/>
+
+</p>
+<p style="margin-bottom: 0in"><br/>
+
+</p>
+<p style="margin-bottom: 0in"><font size="5" style="font-size: 20pt">Into
+the Deep</font></p>
+<p style="margin-bottom: 0in"><br/>
+
+</p>
+<p style="margin-bottom: 0in">Servo is a large framework that brings
+many more features that can accelerate development for bots,
+automation and flow-oriented systems. Among its other features:</p>
+<p style="margin-bottom: 0in"><br/>
+
+</p>
+<ul>
+	<li><p style="margin-bottom: 0in">Alexa, Facebook, Web and other
+	custom clients</p>
+	<li><p style="margin-bottom: 0in">Database interface</p>
+	<li><p style="margin-bottom: 0in">RESTful services</p>
+	<li><p style="margin-bottom: 0in">Context switching</p>
+	<li><p style="margin-bottom: 0in">Backtracking: change of mind</p>
+	<li><p style="margin-bottom: 0in">Automated dialog testing</p>
+	<li><p style="margin-bottom: 0in">Data-driven image rendering</p>
+	<li><p style="margin-bottom: 0in">Custom nodes and drivers</p>
+	<li><p style="margin-bottom: 0in">Sub-process and sub trees</p>
+</ul>
+<p style="margin-bottom: 0in"><br/>
+
+</p>
+<p style="margin-bottom: 0in"><br/>
+
+</p>
+<p style="margin-bottom: 0in">Some of these are covered in the
+documentation that comes with Servo and some, as they say, are there
+for the brave explorer. Enjoy!</p>
+<p style="margin-bottom: 0in"><br/>
+
+</p>
+</div>
