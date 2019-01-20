@@ -1,12 +1,7 @@
 FSM is an abbreviation for many things. For us, it’s not the “Finite State Machine”, but actually it stands for “Full Scale Machine”. It is the top-most tree in the bot, whose name and id is equals with the project name.
 
 
-Once you started a new project, you are entering its first tree. You will actually see only a root - the node with the  symbol. The name of the tree (to the left, under Trees) is a random GUID.
-
-
-You’ll need to do to things:
-
-Rename your tree as the same name of the project. If the project is called banking bot, click on the root node, and change its title to match the project’s name. Again, click on the root node, then on the properties icon  that will appear on the right. Now you’ll need to enter properties of the root
+Once you started a new project, you are entering its first tree. Click on the root node, then on the properties icon  that will appear on the right. Now you’ll need to enter properties of the root
 
 The root should have one child, and it is not really a true node. It only links to the real root of the tree, its single child. But, its properties are applied to the whole tree, its subtrees, its processes - as said, the FSM. Here are the properties names and explanation. It is advisable to take them from one of the sample trees that comes with the system.
 
