@@ -96,7 +96,7 @@ How does it work?
 Let’s start by looking on the central node “Age?”. Select it and click
 on the **Properties** tab. You’ll see that the Type of the node is
 **AskAndMap**, it has a unique GUID and a title. Click on the properties
-<img src="https://ibb.co/SRJCwKK" width="29" height="28" />
+<img src="https://i.ibb.co/ZWNDzhh/Building-context-aware-stateful-context-aware-chat-bots-using-Servo-html-3c24b3d82327c3ac.png" width="29" height="28" />
 icon and inside the JSON shown you’ll see a few interesting items:
 
 First, the prompt member:
