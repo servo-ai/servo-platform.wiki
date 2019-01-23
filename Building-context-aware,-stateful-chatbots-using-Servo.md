@@ -414,7 +414,7 @@ Assuming you are a developer, it’s pretty straight-forward. You can set
 a breakpoint (leaf only at the time of writing), run, step, and view the
 different memory areas discussed above.
 
-  
+  ![Debugger stopped at a breakpoint](https://cdn-images-1.medium.com/max/800/1*W66hLVlG6DSL5bHwH2UiSQ.png)
 
 Two important remarks:
 
