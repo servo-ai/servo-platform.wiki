@@ -40,7 +40,7 @@ In this tutorial we will explain how to start a simple bot with Servo. I
 assume here that you are a developer familiar with Github, NodeJS, and
 importantly, you know how to use NLU and NLP engines (with intent,
 entities etc). If you don’t, there are excellent resources all over the
-Internet - just search for ‘Wit tutorial’ or ‘LUIS tutorial’
+Internet - just search for ‘Wit tutorial’ or ‘LUIS tutorial’ and the like.
 
   
 
@@ -51,7 +51,7 @@ Servo is an open source framework and as such, you can fork it at [<span
 class="underline">Github</span>](https://github.com/servo-ai/servo-platform.git)
 and follow the readme to install and ***npm start***. It should run the
 behavior tree editor and the Servo server on your local machine, each on
-its own terminal. Then, open localhost:8000 in your browser and you’ll
+its own process. Then, open localhost:8000 in your browser and you’ll
 get a sign-in screen. Passed that, Select **Projects**, And open your
 very own **New Project**:
 
