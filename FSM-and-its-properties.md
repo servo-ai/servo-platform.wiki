@@ -41,7 +41,7 @@ The root should have one child, and it is not really a true node. It only links 
 
 * **defaultLang**: the default 2-letter language code
 
- * debug-log: if non-empty, will be printed for every node that doesn't have its own debug-log. Can contain a <%= %> template
+ * **debug-log**: if non-empty, will be printed for every node that doesn't have its own debug-log. Can contain a <%= %> template
 
 * **defaultHelpPrompt**: the default "I don't understand prompt"
 
