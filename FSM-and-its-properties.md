@@ -44,3 +44,11 @@ Properties
  * debug-log: if non-empty, will be printed for every node that doesn't have its own debug-log. Can contain a <%= %> template
 
 * defaultHelpPrompt: the default "I don't understand prompt"
+
+* aggregateTimeout: default time for aggregating message for output as one sentence. Alexa only, defaults to 5500
+
+* queueIncomingMessages: if not set, incoming the messages are queued for processing. use with care, since incoming messages will answer new question
+
+* maxBacktrackDistance: the distance to allow backtracking. defaults to 2. 
+
+* runningTimeoutSec: the timeout for any node to resume. defaults to one hour
