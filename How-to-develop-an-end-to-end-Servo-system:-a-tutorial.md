@@ -10,3 +10,8 @@ This block, shown in the diagram as rule-based logic, is a part of any AI system
 Servo is designed to do the needed orchestration of inputs and outputs for conversational AI systems. It's a "low-code" framework: you only need to code a little, and most of the tasks can be done in the visual editor.
 
 To benefit most from this tutorial, it's best if you have experience working with NLU/NLP engines like LUIS, Wit.AI, Lex (the Alexa engine), Dialogflow. But even if you dont have such knowledge, it's ok, just don't be intimidated if I cover some subjects a bit in short. To learn about NLU and NLP engines, there are excellent resources all over - just google for 'Wit tutorial'. 
+
+# Getting Started with Servo
+Getting started with Servo is easy and covered in this Wiki article here. Once you clone this repo, run npm install and other steps by to the readme.txt instructions, every New Project would start you off with a small ready-made bot to get things going:
+![Every New Project has a starting tree](https://github.com/servo-ai/meetup-mania/blob/master/Building%20context-aware%2C%20stateful%20context-aware%20chat%20bots%20using%20Servo_html_ec393ebbb768e6a7%20(1)%20-%20Copy.png)
+You can notice here the green hexagons named 'chit-chat', 'cancel' and others. By the end of this article, you'll have a clear idea of what they are and how they work. But first, let's tackle the first challenges.
