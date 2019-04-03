@@ -11,7 +11,24 @@ Servo is designed to do the needed orchestration of inputs and outputs for conve
 
 To benefit most from this tutorial, it's best if you have experience working with NLU/NLP engines like LUIS, Wit.AI, Lex (the Alexa engine), Dialogflow. But even if you dont have such knowledge, it's ok, just don't be intimidated if I cover some subjects a bit in short. To learn about NLU and NLP engines, there are excellent resources all over - just google for 'Wit tutorial'. 
 
-# Getting Started with Servo
+# Getting Started
 Getting started with Servo is easy and covered in this Wiki article here. Once you clone this repo, run npm install and other steps by to the readme.txt instructions, every New Project would start you off with a small ready-made bot to get things going:
 ![Every New Project has a starting tree](https://github.com/servo-ai/meetup-mania/blob/master/Building%20context-aware%2C%20stateful%20context-aware%20chat%20bots%20using%20Servo_html_ec393ebbb768e6a7%20(1)%20-%20Copy.png)
 You can notice here the green hexagons named 'chit-chat', 'cancel' and others. By the end of this article, you'll have a clear idea of what they are and how they work. But first, let's tackle the first challenges.
+
+# Building the NLP Model
+Let's make our task to build an banking assistant for money transfer. Had it been a web application, we would have a form with few fields, among which the amount and the transferee's (also called beneficiary) account are the most important. Let's use these here for this tutorial. When using NLP engines, we can still think of it as forms, with the fields now called entities (also slots, in Lex/Alexa). The NLP engines also output an intent, which can be view as the name of the form, that will guide the assistant to the area of that functionality, of the user's intent.
+We should train the NLU engine with a few sentences, such as:
+* "I want to send some money"
+* "I'd like to send $200 "
+* "Please transfer $220 to account #0212223988"
+
+![Training Wit with sample bank transfer sentences](https://github.com/servo-ai/meetup-mania/blob/master/pasted%20image%200.png)
+
+And for these, we need to tell the engine to output the following:
+a TransferIntent intent for such sentences
+A wit/number for the amount
+An accountNumberEntity for the beneficiary account
+
+Let's do that on Wit.ai. Again, I won't get into a Wit tutorial - there are plenty of guides. Servo comes with a general Wit model which you can take from Servo Github here. Then, open your own Wit app and import it. I created a free-text entity for the account numbers (as account number might include other symbols), and a wit/number entity for the amount. I found composite entities to work pretty well, too, although they need some training. For simplicity, for account numbers, I trained the model to be # followed by 8 digits. In general, it's always better to experiment with different entity models. In our case, we might get two numbers in the same sentence (account number and amount) and we need a way to tell them apart, so its best if its two different entity names. But you can try other types: AI is still a very empirical science… 
+We then trained it with a few sentences and let Wit build the bank-transfer model. For convenience, I added it here, and also set the whole banking bot tutorial bot to come along with the pre-loaded examples.
