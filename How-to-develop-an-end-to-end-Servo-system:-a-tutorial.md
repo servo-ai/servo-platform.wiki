@@ -26,9 +26,9 @@ We should train the NLU engine with a few sentences, such as:
 ![Training Wit with sample bank transfer sentences](https://github.com/servo-ai/meetup-mania/blob/master/pasted%20image%200.png)
 
 And for these, we need to tell the engine to output the following:
-a TransferIntent intent for such sentences
-A wit/number for the amount
-An accountNumberEntity for the beneficiary account
+* a TransferIntent intent for such sentences
+* A wit/number for the amount
+* An accountNumberEntity for the beneficiary account
 
-Let's do that on Wit.ai. Again, I won't get into a Wit tutorial - there are plenty of guides. Servo comes with a general Wit model which you can take from Servo Github here. Then, open your own Wit app and import it. I created a free-text entity for the account numbers (as account number might include other symbols), and a wit/number entity for the amount. I found composite entities to work pretty well, too, although they need some training. For simplicity, for account numbers, I trained the model to be # followed by 8 digits. In general, it's always better to experiment with different entity models. In our case, we might get two numbers in the same sentence (account number and amount) and we need a way to tell them apart, so its best if its two different entity names. But you can try other types: AI is still a very empirical science… 
-We then trained it with a few sentences and let Wit build the bank-transfer model. For convenience, I added it here, and also set the whole banking bot tutorial bot to come along with the pre-loaded examples.
+Let's do that on Wit.ai. Servo comes with a general Wit model which you can take from Servo Github here. Then, open your own Wit app and import it. I created what's called a "free-text" entity for the account numbers (# with 8 digits in this case: an account number can have non-number characters), and a "wit/number" entity for the amount. I found "composite entities" to work pretty well, too, although they need some training. In general, it's always better to experiment with different entity models. In our case, we might get two numbers in the same sentence (account number and amount) and we need a way to tell them apart, so its best if its two different entity names. But you can try other types: AI is still a very empirical science… 
+We then trained it with a few sentences and let Wit build the bank-transfer model. For convenience, I added it to this repo, under convocode/nlp-models. Also the bank-bot tutorial bot is a part of the pre-loaded examples.
