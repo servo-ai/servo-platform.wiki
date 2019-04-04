@@ -32,3 +32,5 @@ And for these, we need to tell the engine to output the following:
 
 Let's do that on Wit.ai. Servo comes with a general Wit model which you can take from Servo Github here. Then, open your own Wit app and import it. I created what's called a "free-text" entity for the account numbers (# with 8 digits in this case: an account number can have non-number characters), and a "wit/number" entity for the amount. I found "composite entities" to work pretty well, too, although they need some training. In general, it's always better to experiment with different entity models. In our case, we might get two numbers in the same sentence (account number and amount) and we need a way to tell them apart, so its best if its two different entity names. But you can try other types: AI is still a very empirical science… 
 We then trained it with a few sentences and let Wit build the bank-transfer model. For convenience, I added it to this repo, under convocode/nlp-models. Also the bank-bot tutorial bot is a part of the pre-loaded examples.
+
+![](https://github.com/servo-ai/meetup-mania/blob/master/nlu-properties1%20-%20Copy.gif)
