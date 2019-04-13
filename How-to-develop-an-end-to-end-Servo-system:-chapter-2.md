@@ -9,3 +9,12 @@ The main loop of the tree is executing the root continuously
 Let's first change the main, topmost question from "Age?" into "What would you like to do?". Also, let's delete the first (that is, left-most) child and its nodes, as we are not going to use them anymore:
 
 ![](https://github.com/servo-ai/meetup-mania/blob/master/amount-node%20-%20Copy.gif)
+
+Why are we seeing the red dashes around the node? Hover over it and you'll see the error:
+Count of contexts number should be equal to the number of children
+We will fix that in a minute.
+Now let's build the transfer flow. We'll assume that once the user says "I'd like to wire money", we want to descend into the first, leftmost child. For that, we'll select the "How can I help you" node and go into its properties. There, change the first context to have an **intentId** of "TransferIntent":
+![](https://github.com/servo-ai/meetup-mania/blob/master/pasted%20image%202.png)
+
+This will cause any sentence that the Wit determines to have a TransferIntent, to be routed there.
+
