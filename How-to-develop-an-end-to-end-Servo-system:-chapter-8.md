@@ -5,9 +5,11 @@ Almost all of the structural designs architects use to build manageable large sy
 
 If Servo is to stand as the infrastructure of large AI systems, it must provide some mechanism for allowing developers to achieve these goals. And that's where sub-trees come into play.
 We mentioned before the green hexagons:
+
 ![](https://github.com/servo-ai/meetup-mania/blob/master/pasted%20image%206.png)
 
 This is a sub-tree. **Double-click **it, and you'll enter a new tree, with that name. To create a new sub-tree, hover over the Trees on the left pane and select **New:**
+
 ![](https://github.com/servo-ai/meetup-mania/blob/master/pasted%20image%207.png)
 
 A tree with a unique GUID name would appear. Change its name to something meaningful, and build it using any node from the left pane. Once built, you can drag, drop and connect it at any point in any other tree (including itself, by the way, but be very careful about that). Since sub-trees can have many leaf nodes, you can connect them only as leaves, too.
