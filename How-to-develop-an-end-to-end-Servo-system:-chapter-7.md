@@ -14,9 +14,15 @@ _**About to transfer <%=context.amount%> to account <%=context.accountNumber%>**
 To resolve that, Servo searches up the context tree to find the needed entities or context members.
 Does this remind you of something? Folks familiar with JavaScript prototypical inheritance would see that it basically uses the same design. In Servo, we implemented that since we need more control over the variables. But it's always interesting to see how object-oriented concepts are actually applied to real life, natural conversations.
 But what if the user asks something much more unrelated, like:
+
 _**"How much money do I have in my account?"**_
+
 Or more so
+
 _**"Who are you, for heaven's sake??"**_
+
 To which to bot responds:
+
 _**"I'm an artificial intelligence assistant built by Servo Labs."**_
+
 Whaaaaaaaaaat?? Where did this come from?
