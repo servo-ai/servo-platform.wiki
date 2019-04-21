@@ -10,14 +10,17 @@ On the Facebook side, these are the main high-level steps that one needs to take
 1. Add a messenger functionality to your app
 1. Subscribe the app to listen to events in the page
 1. Set the assistant callback address as the webhook to post to. Servo always publish its bot with the format of
-
+``` 
 <URI>/entry/<channel id>/<assistant name>
+```
 
 So for a bank-bot assistant, running on www.mydomain.com, the address would be:
 
 https://<www.mydomain.com>/entry/fb/bank-bot
 
 You should set it in the page subscription section of the Facebook app, at the developer's portal. You need to select at least messages, messaging_postbacks, and to match the verify token with the validation token you set in the bot's root properties:
+
+![](https://github.com/servo-ai/meetup-mania/blob/master/facebook.png)
 
 By the way, https://serveo.net is a great tunneling system (another alternative is ngrok), if you are developing your assistants, like me, on localhost.
 
@@ -30,7 +33,11 @@ On the assistant root properties, set the same verify token and re-publish it:
 ```
 The access token should be set too, taken from Facebook's messenger area:
 
+![](https://github.com/servo-ai/meetup-mania/blob/master/facebook-access-token.png)
+
 Last, select a page to subscribe your webhook to the page events:
+
+![](https://github.com/servo-ai/meetup-mania/blob/master/facebook-subscribe.png)
 
 and… once you connect all these ends, you should have, at last, a full, orchestrated, end-to-end conversational AI system!
 
