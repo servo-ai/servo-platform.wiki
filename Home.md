@@ -7,3 +7,5 @@ Tutorial: [End-to-End Conversational AI System](https://github.com/servo-ai/serv
 Reference: [Composites, Actions, Decorators and Conditions](https://servo-ai.github.io/servo-platform/)
 
 FSM [Properties](https://github.com/servo-ai/servo-platform/wiki/FSM-and-its-properties)
+
+[Tips and tricks](https://github.com/servo-ai/servo-platform/wiki/Tips-and-tricks)
